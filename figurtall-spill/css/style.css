@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    min-height: 500px;
+    position: relative;
+}
+
+/* Skjermer */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Startskjerm */
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(30deg); }
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.start-info {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.start-info p {
+    color: white;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.start-info .penalty {
+    color: #ffeb3b;
+    font-size: 1.3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Knapper */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 15px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.6);
+}
+
+/* Highscore */
+.highscore-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    border-radius: 15px;
+}
+
+.highscore-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#best-time {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f5576c;
+}
+
+/* Spillheader */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-radius: 15px;
+}
+
+#question-counter {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+#timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f5576c;
+    font-family: 'Courier New', monospace;
+}
+
+/* Spørsmålscontainer */
+.question-container {
+    position: relative;
+    min-height: 300px;
+}
+
+.question-text {
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-radius: 15px;
+    animation: float 2s ease-in-out infinite, blink 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+}
+
+/* Figurer */
+.figures-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+.figure:nth-child(2) { animation-delay: 0.2s; }
+.figure:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+.figure-label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.figure-count {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.dots-overflow {
+    font-size: 1.2rem;
+    color: #999;
+    letter-spacing: 3px;
+}
+
+.figure-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: colorChange 3s ease-in-out infinite;
+}
+
+.dot:nth-child(1) { background: #ff6b6b; }
+.dot:nth-child(2) { background: #4ecdc4; animation-delay: 0.2s; }
+.dot:nth-child(3) { background: #ffe66d; animation-delay: 0.4s; }
+.dot:nth-child(4) { background: #a8e6cf; animation-delay: 0.6s; }
+.dot:nth-child(5) { background: #ff8b94; animation-delay: 0.8s; }
+.dot:nth-child(6) { background: #c7ceea; animation-delay: 1s; }
+.dot:nth-child(7) { background: #ffd93d; animation-delay: 1.2s; }
+.dot:nth-child(8) { background: #6bcb77; animation-delay: 1.4s; }
+
+@keyframes colorChange {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Svaralternativer */
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.option-btn {
+    padding: 20px;
+    font-size: 1.3rem;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.option-btn:nth-child(1) { 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    animation-delay: 0s;
+}
+.option-btn:nth-child(2) { 
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    animation-delay: 0.5s;
+}
+.option-btn:nth-child(3) { 
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    animation-delay: 1s;
+}
+.option-btn:nth-child(4) { 
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    animation-delay: 1.5s;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.option-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.option-btn.correct {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    animation: correct 0.5s ease;
+}
+
+.option-btn.wrong {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%) !important;
+    animation: shake 0.5s ease;
+}
+
+@keyframes correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Tilbakemelding */
+.feedback {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-height: 30px;
+    animation: feedbackPop 0.3s ease;
+}
+
+@keyframes feedbackPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.feedback.correct {
+    color: #11998e;
+}
+
+.feedback.wrong {
+    color: #eb3349;
+}
+
+/* Resultatskjerm */
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.result-stats {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-value.penalty {
+    color: #eb3349;
+}
+
+.stat-value.highlight {
+    color: #764ba2;
+    font-size: 1.5rem;
+}
+
+/* Responsivt design */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .figures-container {
+        gap: 15px;
+    }
+    
+    .dot {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+/* Skjul midlertidig effekt */
+.hidden-temp {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Bevegelsesanimasjon for spørsmål */
+.moving {
+    animation: moveAround 8s ease-in-out infinite !important;
+}
+
+@keyframes moveAround {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(10px, -5px) rotate(1deg); }
+    50% { transform: translate(-5px, 10px) rotate(-1deg); }
+    75% { transform: translate(-10px, -10px) rotate(0.5deg); }
+}
